@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet"/>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Manrope',sans-serif;background:#fbf8ff;color:#181a2e;-webkit-font-smoothing:antialiased;}
+  .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24;}
+  ::selection{background:#ffdea5;color:#261900;}
+  input::placeholder,textarea::placeholder{color:#9a9bb0;}
+  input:focus,select:focus,textarea:focus{outline:none;}
+  @keyframes radar-pulse{from{transform:scale(0.35);opacity:0.85;}to{transform:scale(1);opacity:0;}}
+  @keyframes fade-up{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;flex-direction:column;background:#fbf8ff;">
+
+  <!-- NAV -->
+  <nav style="position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:16px 40px;background:rgba(251,248,255,0.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(117,119,125,0.14);">
+    <div style="display:flex;align-items:center;gap:48px;">
+      <span style="font-family:'Newsreader',serif;font-style:italic;font-weight:700;font-size:22px;color:#051125;">SkyCompare</span>
+      <div style="display:flex;gap:32px;">
+        <span style="font-size:14px;font-weight:500;color:#051125;border-bottom:2px solid #051125;padding-bottom:4px;">Find a Drone Pro</span>
+        <span style="font-size:14px;font-weight:500;color:#5b5d74;cursor:pointer;">For Drone Operators</span>
+        <span style="font-size:14px;font-weight:500;color:#5b5d74;cursor:pointer;">How it Works</span>
+      </div>
+    </div>
+    <button style="background:transparent;color:#051125;font-size:13px;font-weight:600;padding:9px 22px;border:1px solid rgba(117,119,125,0.25);cursor:pointer;font-family:'Manrope',sans-serif;" style-hover="background:#f4f2ff;">Operator Sign-up</button>
+  </nav>
+
+  <main style="flex:1;">
+
+    <!-- ============ INTAKE WIZARD ============ -->
+    <sc-if value="{{ isIntake }}" hint-placeholder-val="{{ true }}">
+    <div style="max-width:1120px;margin:0 auto;padding:56px 40px 96px;">
+
+      <!-- progress header -->
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid rgba(117,119,125,0.16);padding-bottom:28px;margin-bottom:48px;">
+        <div style="max-width:640px;">
+          <span style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#5b5d74;display:block;margin-bottom:10px;">{{ stepLabel }}</span>
+          <h1 style="font-family:'Newsreader',serif;font-weight:400;font-size:46px;line-height:1.05;letter-spacing:-0.01em;color:#051125;margin:0;">{{ headlineTitle }}</h1>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <sc-for list="{{ progressSegs }}" as="seg" hint-placeholder-count="4">
+            <div style="width:40px;height:4px;background:{{ seg.color }};transition:background .3s;"></div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start;">
+
+        <!-- FORM COLUMN -->
+        <div style="flex:1 1 520px;min-width:320px;">
+
+          <!-- STEP 1: SERVICE -->
+          <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ true }}">
+          <section style="animation:fade-up .35s ease both;">
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px;">
+              <span style="font-family:'Newsreader',serif;font-style:italic;font-size:24px;color:rgba(91,93,116,0.45);">01</span>
+              <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:26px;color:#051125;margin:0;">Select your drone service</h2>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+              <sc-for list="{{ services }}" as="svc" hint-placeholder-count="4">
+                <div onClick="{{ svc.onSelect }}" style="{{ svc.cardStyle }}">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;">
+                    <span class="material-symbols-outlined" style="{{ svc.iconStyle }}">{{ svc.icon }}</span>
+                    <div style="{{ svc.dotStyle }}"></div>
+                  </div>
+                  <h3 style="font-weight:700;font-size:16px;color:#051125;margin:0 0 6px;">{{ svc.name }}</h3>
+                  <p style="font-size:13px;line-height:1.55;color:#5b5d74;margin:0;">{{ svc.desc }}</p>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+          </sc-if>
+
+          <!-- STEP 2: PROPERTY -->
+          <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ true }}">
+          <section style="animation:fade-up .35s ease both;">
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px;">
+              <span style="font-family:'Newsreader',serif;font-style:italic;font-size:24px;color:rgba(91,93,116,0.45);">02</span>
+              <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:26px;color:#051125;margin:0;">Property specification</h2>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px 40px;">
+              <div>
+                <label style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#5b5d74;display:block;margin-bottom:6px;">Postcode of property</label>
+                <input value="{{ postcode }}" onInput="{{ onPostcode }}" placeholder="e.g. NG1 1AA" style="width:100%;background:#f4f2ff;border:none;border-bottom:2px solid transparent;padding:12px 0;font-family:'Manrope',sans-serif;font-size:18px;color:#181a2e;text-indent:12px;" style-focus="border-bottom-color:#051125;background:#e0e0fc;"/>
+              </div>
+              <div>
+                <label style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#5b5d74;display:block;margin-bottom:6px;">Property type</label>
+                <select value="{{ propertyType }}" onChange="{{ onPropertyType }}" style="width:100%;background:#f4f2ff;border:none;border-bottom:2px solid transparent;padding:12px 12px;font-family:'Manrope',sans-serif;font-size:18px;color:#181a2e;appearance:none;cursor:pointer;" style-focus="border-bottom-color:#051125;background:#e0e0fc;">
+                  <option>Commercial / Industrial Unit</option>
+                  <option>Office / Retail Building</option>
+                  <option>Residential Block</option>
+                  <option>Land / Development Site</option>
+                  <option>Infrastructure Asset</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:36px;">
+              <label style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#5b5d74;display:block;margin-bottom:12px;">Approximate site size</label>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <sc-for list="{{ sizeOpts }}" as="sz" hint-placeholder-count="5">
+                  <button type="button" onClick="{{ sz.onSelect }}" style="{{ sz.style }}">
+                    <span style="font-weight:700;font-size:15px;">{{ sz.k }}</span>
+                    <span style="font-size:10px;letter-spacing:0.04em;opacity:0.7;">{{ sz.d }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+            <div style="margin-top:36px;">
+              <label style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#5b5d74;display:block;margin-bottom:6px;">Access notes <span style="text-transform:none;letter-spacing:0;opacity:0.6;">— optional</span></label>
+              <textarea value="{{ access }}" onInput="{{ onAccess }}" rows="2" placeholder="Restricted airspace, scaffolding, gated site, preferred dates…" style="width:100%;background:#f4f2ff;border:none;border-bottom:2px solid transparent;padding:12px;font-family:'Manrope',sans-serif;font-size:15px;color:#181a2e;resize:vertical;line-height:1.5;" style-focus="border-bottom-color:#051125;background:#e0e0fc;"></textarea>
+            </div>
+          </section>
+          </sc-if>
+
+          <!-- STEP 3: CONTACT -->
+          <sc-if value="{{ isStep3 }}" hint-placeholder-val="{{ true }}">
+          <section style="animation:fade-up .35s ease both;">
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px;">
+              <span style="font-family:'Newsreader',serif;font-style:italic;font-size:24px;color:rgba(91,93,116,0.45);">03</span>
+              <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:26px;color:#051125;margin:0;">Your contact details</h2>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px 40px;">
+              <div>
+                <label style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#5b5d74;display:block;margin-bottom:6px;">Full name</label>
+                <input value="{{ name }}" onInput="{{ onName }}" placeholder="Enter your name" style="width:100%;background:#f4f2ff;border:none;border-bottom:2px solid transparent;padding:12px;font-family:'Manrope',sans-serif;font-size:18px;color:#181a2e;" style-focus="border-bottom-color:#051125;background:#e0e0fc;"/>
+              </div>
+              <div>
+                <label style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#5b5d74;display:block;margin-bottom:6px;">Company <span style="text-transform:none;letter-spacing:0;opacity:0.6;">— optional</span></label>
+                <input value="{{ company }}" onInput="{{ onCompany }}" placeholder="Company name" style="width:100%;background:#f4f2ff;border:none;border-bottom:2px solid transparent;padding:12px;font-family:'Manrope',sans-serif;font-size:18px;color:#181a2e;" style-focus="border-bottom-color:#051125;background:#e0e0fc;"/>
+              </div>
+              <div>
+                <label style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#5b5d74;display:block;margin-bottom:6px;">Phone number</label>
+                <input value="{{ phone }}" onInput="{{ onPhone }}" placeholder="07123 456789" style="width:100%;background:#f4f2ff;border:none;border-bottom:2px solid transparent;padding:12px;font-family:'Manrope',sans-serif;font-size:18px;color:#181a2e;" style-focus="border-bottom-color:#051125;background:#e0e0fc;"/>
+              </div>
+              <div>
+                <label style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#5b5d74;display:block;margin-bottom:6px;">Email address</label>
+                <input value="{{ email }}" onInput="{{ onEmail }}" placeholder="email@example.com" style="width:100%;background:#f4f2ff;border:none;border-bottom:2px solid transparent;padding:12px;font-family:'Manrope',sans-serif;font-size:18px;color:#181a2e;" style-focus="border-bottom-color:#051125;background:#e0e0fc;"/>
+              </div>
+            </div>
+            <div style="margin-top:36px;">
+              <label style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#5b5d74;display:block;margin-bottom:12px;">When do you need the work done?</label>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <sc-for list="{{ timelineOpts }}" as="t" hint-placeholder-count="4">
+                  <button type="button" onClick="{{ t.onSelect }}" style="{{ t.style }}">{{ t.label }}</button>
+                </sc-for>
+              </div>
+            </div>
+          </section>
+          </sc-if>
+
+          <!-- STEP 4: REVIEW -->
+          <sc-if value="{{ isStep4 }}" hint-placeholder-val="{{ true }}">
+          <section style="animation:fade-up .35s ease both;">
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px;">
+              <span style="font-family:'Newsreader',serif;font-style:italic;font-size:24px;color:rgba(91,93,116,0.45);">04</span>
+              <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:26px;color:#051125;margin:0;">Review &amp; find matches</h2>
+            </div>
+            <div style="border:1px solid rgba(117,119,125,0.16);">
+              <sc-for list="{{ reviewRows }}" as="row" hint-placeholder-count="5">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid rgba(117,119,125,0.1);">
+                  <div style="flex:1;min-width:0;">
+                    <span style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#5b5d74;display:block;margin-bottom:3px;">{{ row.label }}</span>
+                    <span style="font-size:16px;color:#051125;font-weight:500;">{{ row.value }}</span>
+                  </div>
+                  <button type="button" onClick="{{ row.onEdit }}" style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#051125;background:none;border:none;cursor:pointer;font-family:'Manrope',sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#e9c176;">Edit</button>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;margin-top:20px;padding:16px 18px;background:#f4f2ff;">
+              <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;color:#051125;font-size:20px;">lock</span>
+              <p style="font-size:13px;color:#5b5d74;margin:0;line-height:1.5;">Your details are shared only with matched operators when you choose to contact them. SkyCompare never takes a commission.</p>
+            </div>
+          </section>
+          </sc-if>
+
+          <!-- ERROR -->
+          <sc-if value="{{ error }}" hint-placeholder-val="">
+          <p style="color:#ba1a1a;font-size:13px;font-weight:600;margin:24px 0 0;display:flex;align-items:center;gap:8px;">
+            <span class="material-symbols-outlined" style="font-size:18px;">error</span>{{ error }}
+          </p>
+          </sc-if>
+
+          <!-- NAV BUTTONS -->
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:48px;padding-top:28px;border-top:1px solid rgba(117,119,125,0.12);">
+            <button type="button" onClick="{{ onBack }}" style="{{ backBtnStyle }}">
+              <span class="material-symbols-outlined" style="font-size:16px;">arrow_back</span>{{ backLabel }}
+            </button>
+            <sc-if value="{{ isStep4 }}" hint-placeholder-val="">
+              <button type="button" onClick="{{ onSubmit }}" style="background:#051125;color:#fff;padding:18px 40px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;font-size:13px;border:none;cursor:pointer;font-family:'Manrope',sans-serif;display:flex;align-items:center;gap:10px;box-shadow:0 12px 28px -12px rgba(5,17,37,0.5);" style-hover="background:#1b263b;">
+                <span class="material-symbols-outlined" style="font-size:18px;">travel_explore</span>Find matching pros
+              </button>
+            </sc-if>
+            <sc-if value="{{ notStep4 }}" hint-placeholder-val="{{ true }}">
+              <button type="button" onClick="{{ onNext }}" style="background:#051125;color:#fff;padding:18px 40px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;font-size:13px;border:none;cursor:pointer;font-family:'Manrope',sans-serif;" style-hover="background:#1b263b;">Continue</button>
+            </sc-if>
+          </div>
+        </div>
+
+        <!-- SIDEBAR: live summary -->
+        <aside style="flex:1 1 280px;min-width:260px;display:flex;flex-direction:column;gap:18px;">
+          <div style="background:#1b263b;padding:28px;position:relative;overflow:hidden;">
+            <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#e9c176;display:block;margin-bottom:18px;">Your request</span>
+            <sc-for list="{{ liveSummary }}" as="row" hint-placeholder-count="3">
+              <div style="margin-bottom:16px;">
+                <span style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.45);display:block;margin-bottom:2px;">{{ row.label }}</span>
+                <span style="font-size:15px;color:#fff;font-weight:500;">{{ row.value }}</span>
+              </div>
+            </sc-for>
+            <span class="material-symbols-outlined" style="position:absolute;right:-14px;bottom:-14px;font-size:110px;color:rgba(233,193,118,0.08);">travel_explore</span>
+          </div>
+          <div style="border:1px solid rgba(117,119,125,0.16);padding:24px;">
+            <div style="display:flex;gap:12px;margin-bottom:18px;">
+              <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;color:#e9c176;font-size:22px;">verified_user</span>
+              <div>
+                <strong style="display:block;font-size:14px;color:#051125;margin-bottom:2px;">Verified professionals</strong>
+                <span style="font-size:13px;color:#5b5d74;line-height:1.5;">Every operator is CAA authorised, fully insured and covers your exact postcode.</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;">
+              <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;color:#e9c176;font-size:22px;">bolt</span>
+              <div>
+                <strong style="display:block;font-size:14px;color:#051125;margin-bottom:2px;">Instant comparison</strong>
+                <span style="font-size:13px;color:#5b5d74;line-height:1.5;">Live price estimates and direct contact — no middleman, no commission.</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ MATCHING ============ -->
+    <sc-if value="{{ isMatching }}" hint-placeholder-val="">
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:72vh;text-align:center;padding:40px;">
+      <div style="position:relative;width:170px;height:170px;margin-bottom:52px;">
+        <div style="position:absolute;inset:0;border:1px solid rgba(117,119,125,0.3);border-radius:50%;"></div>
+        <div style="position:absolute;inset:32px;border:1px solid rgba(117,119,125,0.2);border-radius:50%;"></div>
+        <div style="position:absolute;inset:0;border:2px solid #e9c176;border-radius:50%;animation:radar-pulse 2s ease-out infinite;"></div>
+        <div style="position:absolute;inset:0;border:2px solid #e9c176;border-radius:50%;animation:radar-pulse 2s ease-out infinite;animation-delay:1s;"></div>
+        <span class="material-symbols-outlined" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:42px;color:#051125;">travel_explore</span>
+      </div>
+      <span style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#5b5d74;margin-bottom:14px;">Instant matching</span>
+      <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:34px;color:#051125;margin:0 0 12px;max-width:560px;line-height:1.15;">Scanning verified operators near {{ postcode }}</h2>
+      <p style="font-size:15px;color:#5b5d74;margin:0;max-width:440px;line-height:1.6;">Comparing live price estimates, qualifications and coverage across the East Midlands…</p>
+    </div>
+    </sc-if>
+
+    <!-- ============ QUOTES ============ -->
+    <sc-if value="{{ isQuotes }}" hint-placeholder-val="">
+    <div style="max-width:1180px;margin:0 auto;padding:48px 40px 96px;">
+      <button type="button" onClick="{{ onRefine }}" style="display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#5b5d74;background:none;border:none;cursor:pointer;font-family:'Manrope',sans-serif;margin-bottom:24px;" style-hover="color:#051125;">
+        <span class="material-symbols-outlined" style="font-size:16px;">arrow_back</span>Refine your request
+      </button>
+      <header style="margin-bottom:40px;">
+        <h1 style="font-family:'Newsreader',serif;font-weight:400;font-size:52px;letter-spacing:-0.01em;color:#051125;margin:0 0 14px;">Quote comparison</h1>
+        <p style="font-size:18px;color:#5b5d74;max-width:640px;line-height:1.55;margin:0;">Live price estimates from verified drone professionals covering your area. Based on your <span style="color:#051125;font-weight:600;">{{ service }}</span> requirement in <span style="color:#051125;font-weight:600;">{{ postcode }}</span>.</p>
+      </header>
+
+      <div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;">
+
+        <!-- FILTER SIDEBAR -->
+        <aside style="flex:0 0 248px;width:248px;position:sticky;top:90px;">
+          <h3 style="font-family:'Newsreader',serif;font-weight:400;font-size:21px;color:#051125;margin:0 0 12px;">Filter results</h3>
+          <div style="height:1px;width:44px;background:#e9c176;margin-bottom:28px;"></div>
+
+          <section style="margin-bottom:32px;">
+            <label style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#5b5d74;display:block;margin-bottom:14px;">Radius — within {{ radius }} miles</label>
+            <input type="range" min="5" max="40" value="{{ radius }}" onInput="{{ onRadius }}" style="width:100%;accent-color:#051125;cursor:pointer;"/>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:#9a9bb0;margin-top:4px;">
+              <span>5</span><span>40 mi</span>
+            </div>
+          </section>
+
+          <section style="margin-bottom:32px;">
+            <label style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#5b5d74;display:block;margin-bottom:14px;">Minimum rating</label>
+            <div style="display:flex;gap:8px;">
+              <sc-for list="{{ ratingOpts }}" as="r" hint-placeholder-count="3">
+                <button type="button" onClick="{{ r.onSelect }}" style="{{ r.style }}">{{ r.label }}</button>
+              </sc-for>
+            </div>
+          </section>
+
+          <section>
+            <label style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#5b5d74;display:block;margin-bottom:14px;">Service</label>
+            <div style="display:flex;flex-direction:column;gap:2px;">
+              <sc-for list="{{ serviceFilterOpts }}" as="sf" hint-placeholder-count="5">
+                <button type="button" onClick="{{ sf.onSelect }}" style="{{ sf.style }}">
+                  <span>{{ sf.label }}</span>
+                  <sc-if value="{{ sf.active }}" hint-placeholder-val="">
+                    <span class="material-symbols-outlined" style="font-size:16px;color:#051125;">check</span>
+                  </sc-if>
+                </button>
+              </sc-for>
+            </div>
+          </section>
+        </aside>
+
+        <!-- RESULTS -->
+        <div style="flex:1;min-width:320px;">
+          <!-- sort bar -->
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-bottom:20px;margin-bottom:32px;border-bottom:1px solid rgba(117,119,125,0.16);">
+            <span style="font-size:14px;color:#5b5d74;"><span style="font-family:'Newsreader',serif;font-size:24px;color:#051125;font-style:italic;">{{ matchedCount }}</span> verified operators match</span>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#5b5d74;">Sort</span>
+              <select value="{{ sort }}" onChange="{{ onSort }}" style="background:#f4f2ff;border:none;border-bottom:2px solid #051125;padding:8px 12px;font-family:'Manrope',sans-serif;font-size:14px;font-weight:600;color:#051125;cursor:pointer;appearance:none;">
+                <option value="rating">Highest rated</option>
+                <option value="price">Price: low to high</option>
+                <option value="distance">Nearest first</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- cards -->
+          <sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:{{ resultsGap }};">
+            <sc-for list="{{ operators }}" as="op" hint-placeholder-count="3">
+              <article style="background:#fff;box-shadow:0 1px 2px rgba(5,17,37,0.06);">
+                <div style="display:flex;flex-wrap:wrap;gap:0;">
+                  <div style="flex:0 0 200px;width:200px;min-height:220px;position:relative;background-color:#eceaf6;background-image:repeating-linear-gradient(135deg,rgba(5,17,37,0.05) 0,rgba(5,17,37,0.05) 1px,transparent 1px,transparent 11px);display:flex;align-items:center;justify-content:center;">
+                    <span style="font-family:monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#9a9bb0;">operator imagery</span>
+                    <div style="position:absolute;bottom:14px;left:0;{{ op.badgeStyle }}">{{ op.verifiedLabel }}</div>
+                  </div>
+                  <div style="flex:1;min-width:280px;padding:28px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
+                    <div>
+                      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:10px;">
+                        <div>
+                          <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;color:#051125;margin:0;line-height:1.1;">{{ op.name }}</h2>
+                          <p style="font-size:12px;color:#5b5d74;margin:6px 0 0;display:flex;align-items:center;gap:6px;">
+                            <span class="material-symbols-outlined" style="font-size:15px;">location_on</span>{{ op.distance }} · {{ op.postcode }}
+                          </p>
+                        </div>
+                        <div style="text-align:right;flex-shrink:0;">
+                          <div style="font-family:'Newsreader',serif;font-size:27px;color:#051125;white-space:nowrap;">{{ op.priceLabel }}</div>
+                          <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#75777d;font-weight:700;">Estimated quote</div>
+                        </div>
+                      </div>
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px;">
+                        <sc-for list="{{ op.tags }}" as="tag" hint-placeholder-count="3">
+                          <span style="padding:4px 12px;background:rgba(221,221,249,0.5);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#5b5d74;border-radius:999px;">{{ tag }}</span>
+                        </sc-for>
+                      </div>
+                      <p style="font-size:14px;color:#45474d;line-height:1.6;margin:0;max-width:520px;">{{ op.desc }}</p>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
+                      <button type="button" onClick="{{ op.onContact }}" style="background:#051125;color:#fff;padding:13px 28px;font-size:13px;font-weight:700;letter-spacing:0.04em;border:none;cursor:pointer;font-family:'Manrope',sans-serif;" style-hover="background:#1b263b;">Contact operator</button>
+                      <button type="button" style="background:transparent;color:#051125;padding:13px 28px;font-size:13px;font-weight:700;border:1px solid rgba(117,119,125,0.25);cursor:pointer;font-family:'Manrope',sans-serif;" style-hover="background:#f4f2ff;">View profile</button>
+                      <div style="margin-left:auto;display:flex;align-items:center;gap:8px;">
+                        <span style="font-family:'Newsreader',serif;font-size:20px;color:#051125;">{{ op.ratingLabel }}</span>
+                        <div style="display:flex;gap:1px;">
+                          <sc-for list="{{ op.starArray }}" as="s" hint-placeholder-count="5">
+                            <span class="material-symbols-outlined" style="{{ s.style }}">star</span>
+                          </sc-for>
+                        </div>
+                        <span style="font-size:12px;color:#9a9bb0;">({{ op.reviews }})</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </sc-for>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ noResults }}" hint-placeholder-val="">
+          <div style="text-align:center;padding:72px 24px;background:#fff;">
+            <span class="material-symbols-outlined" style="font-size:48px;color:#c5c6cd;">search_off</span>
+            <h3 style="font-family:'Newsreader',serif;font-weight:400;font-size:24px;color:#051125;margin:16px 0 8px;">No operators match these filters</h3>
+            <p style="font-size:14px;color:#5b5d74;margin:0;">Try widening your radius or lowering the minimum rating.</p>
+          </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer style="background:#f4f2ff;border-top:1px solid rgba(117,119,125,0.14);margin-top:auto;">
+    <div style="max-width:1180px;margin:0 auto;padding:48px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;">
+      <div style="max-width:300px;">
+        <span style="font-family:'Newsreader',serif;font-style:italic;font-weight:700;font-size:18px;color:#051125;display:block;margin-bottom:14px;">SkyCompare</span>
+        <p style="font-size:12px;color:#5b5d74;line-height:1.6;margin:0;">Connecting verified drone professionals with commercial clients across the UK. Compare prices, qualifications and coverage instantly.</p>
+      </div>
+      <div style="display:flex;gap:48px;flex-wrap:wrap;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <span style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:#051125;margin-bottom:4px;">Services</span>
+          <span style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#5b5d74;cursor:pointer;">Aerial Surveys</span>
+          <span style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#5b5d74;cursor:pointer;">Roof Inspections</span>
+          <span style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#5b5d74;cursor:pointer;">Thermal Imaging</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <span style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:#051125;margin-bottom:4px;">Suppliers</span>
+          <span style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#5b5d74;cursor:pointer;">Operator Registration</span>
+          <span style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#5b5d74;cursor:pointer;">Lead Management</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <span style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:#051125;margin-bottom:4px;">Legal</span>
+          <span style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#5b5d74;cursor:pointer;">Terms of Service</span>
+          <span style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#5b5d74;cursor:pointer;">Privacy Policy</span>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(117,119,125,0.1);text-align:center;padding:20px;">
+      <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#9a9bb0;">© 2026 SkyCompare Drone Directory. Registered in England &amp; Wales.</span>
+    </div>
+  </footer>
+
+  <!-- CONTACT MODAL -->
+  <sc-if value="{{ contactOpen }}" hint-placeholder-val="">
+  <div onClick="{{ onCloseBackdrop }}" style="position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(5,17,37,0.55);backdrop-filter:blur(4px);padding:20px;">
+    <div style="background:#fff;width:100%;max-width:400px;box-shadow:0 30px 60px -20px rgba(5,17,37,0.6);animation:fade-up .3s ease both;">
+      <div style="background:#051125;padding:26px 30px;display:flex;justify-content:space-between;align-items:flex-start;">
+        <div>
+          <span style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.5);display:block;margin-bottom:6px;">Operator matched</span>
+          <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:24px;color:#fff;margin:0;">{{ contactName }}</h2>
+          <p style="font-size:13px;color:rgba(255,255,255,0.7);margin:4px 0 0;">{{ contactDetail }}</p>
+        </div>
+        <button type="button" onClick="{{ onCloseContact }}" style="background:none;border:none;color:rgba(255,255,255,0.6);cursor:pointer;padding:0;display:flex;" style-hover="color:#fff;">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div style="padding:28px 30px;">
+        <div style="display:flex;gap:12px;background:#f4f2ff;padding:16px;">
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;color:#051125;margin-top:1px;">verified</span>
+          <p style="font-size:14px;color:#45474d;line-height:1.55;margin:0;">Your enquiry has been sent to this operator. A representative will contact you directly within <strong style="color:#051125;">24 hours</strong> — no commission, deal direct.</p>
+        </div>
+      </div>
+      <div style="padding:0 30px 30px;">
+        <button type="button" onClick="{{ onCloseContact }}" style="width:100%;border:1px solid rgba(117,119,125,0.2);background:none;padding:14px;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#051125;cursor:pointer;font-family:'Manrope',sans-serif;" style-hover="background:#f4f2ff;">Close</button>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#e9c176&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Comfortable&quot;,&quot;options&quot;:[&quot;Comfortable&quot;,&quot;Compact&quot;],&quot;tsType&quot;:&quot;string&quot;}}">
+const NAVY = '#051125';
+
+class Component extends DCLogic {
+  services = [
+    { name: 'Aerial Survey', icon: 'travel_explore', desc: 'High-resolution external imaging of roofs, facades and hard-to-access areas.' },
+    { name: 'Roof Inspection', icon: 'roofing', desc: 'Detailed condition reporting for commercial and residential roofs.' },
+    { name: 'Thermal Imaging', icon: 'device_thermostat', desc: 'Radiometric heat-loss, solar PV and electrical fault detection.' },
+    { name: 'Mapping & 3D Models', icon: 'map', desc: 'Orthomosaics, point clouds and volumetric site models.' },
+  ];
+  sizes = [
+    { k: 'S', d: '< 0.5 ac' }, { k: 'M', d: '0.5–1 ac' }, { k: 'L', d: '1–3 ac' },
+    { k: 'XL', d: '3–10 ac' }, { k: 'XXL', d: '10+ ac' },
+  ];
+  timelines = ['ASAP / Urgent', 'Within 2 weeks', 'Within a month', 'Flexible'];
+  ops = [
+    { name: 'Skyline Aerial Surveys', postcode: 'NG8', service: 'Aerial Survey', min: 480, max: 550, rating: 4.9, reviews: 124, dist: 12.4, verified: true, tags: ['CAA Authorised', '4K Imaging', 'Roof Reports'], desc: 'Commercial building and roof specialists. Annotated 4K imagery and condition reports delivered within 48 hours of the flight.' },
+    { name: 'Midland SkyView', postcode: 'NG1', service: 'Aerial Survey', min: 520, max: 600, rating: 4.6, reviews: 54, dist: 8.7, verified: true, tags: ['Commercial', 'Facade Survey', 'Insurance'], desc: 'Facade and structural surveys for insurers and asset managers, with same-week scheduling across the East Midlands.' },
+    { name: 'Peak Survey Drones', postcode: 'DE1', service: 'Aerial Survey', min: 390, max: 460, rating: 4.8, reviews: 102, dist: 16.2, verified: true, tags: ['Fast Turnaround', 'Measured Survey'], desc: 'Efficiency-focused measured surveys with jargon-free outputs, trusted by project teams since 2016.' },
+    { name: 'Trent Thermal & Inspection', postcode: 'NG2', service: 'Thermal Imaging', min: 620, max: 750, rating: 4.7, reviews: 89, dist: 4.1, verified: true, tags: ['Radiometric', 'Solar PV', 'Heat Loss'], desc: 'Radiometric thermal imaging to detect heat loss, damp and solar PV faults that others miss.' },
+    { name: 'Leicester Drone Mapping Co.', postcode: 'LE3', service: 'Mapping & 3D Models', min: 410, max: 490, rating: 4.5, reviews: 67, dist: 21.8, verified: true, tags: ['Orthomosaic', '3D Models', 'Volumetrics'], desc: 'Orthomosaics, point clouds and volumetrics built for construction and development teams.' },
+    { name: 'Forest Aerial Media', postcode: 'NG5', service: 'Roof Inspection', min: 300, max: 380, rating: 4.3, reviews: 29, dist: 6.5, verified: false, tags: ['Roof Reports', 'Chimney'], desc: 'Affordable roof and chimney inspections with same-day photo reports for residential blocks.' },
+    { name: 'Vantage Aerial', postcode: 'LN2', service: 'Roof Inspection', min: 350, max: 430, rating: 4.4, reviews: 38, dist: 28.5, verified: false, tags: ['Roof Reports', 'Gutter Survey'], desc: 'Roof, gutter and rainwater-goods surveys with detailed defect mapping.' },
+    { name: 'Cathedral City Drones', postcode: 'LN1', service: 'Thermal Imaging', min: 560, max: 680, rating: 4.6, reviews: 45, dist: 31, verified: true, tags: ['Thermal', 'Solar PV'], desc: 'Building thermography and solar inspection across Lincolnshire.' },
+  ];
+
+  state = {
+    screen: 'intake', step: 1,
+    service: 'Aerial Survey',
+    postcode: 'NG8 2AE', propertyType: 'Commercial / Industrial Unit', size: 'L', access: '',
+    name: '', company: '', phone: '', email: '', timeline: 'Within 2 weeks',
+    radius: 30, minRating: 0, sort: 'rating', serviceFilter: 'All',
+    contactOpen: false, contactName: '', contactDetail: '',
+    error: '',
+  };
+
+  set = (k, v) => this.setState({ [k]: v });
+  selectService = (s) => this.setState({ service: s });
+
+  next = () => {
+    const { step, postcode, name, email } = this.state;
+    if (step === 2 && !postcode.trim()) return this.setState({ error: 'Please enter the property postcode.' });
+    if (step === 3 && (!name.trim() || !email.trim())) return this.setState({ error: 'Please enter your name and email.' });
+    this.setState({ step: Math.min(4, step + 1), error: '' });
+  };
+  prev = () => this.setState({ step: Math.max(1, this.state.step - 1), error: '' });
+  goStep = (n) => this.setState({ step: n, error: '', screen: 'intake' });
+
+  submit = () => {
+    this.setState({ screen: 'matching', serviceFilter: this.state.service, error: '' });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ screen: 'quotes' }), 2200);
+  };
+
+  openContact = (op) => this.setState({ contactOpen: true, contactName: op.name, contactDetail: op.service + ' · ' + op.distance });
+  closeContact = () => this.setState({ contactOpen: false });
+
+  filtered() {
+    const { radius, minRating, serviceFilter, sort } = this.state;
+    let list = this.ops.filter(o =>
+      o.dist <= radius && o.rating >= minRating &&
+      (serviceFilter === 'All' || o.service === serviceFilter)
+    );
+    return list.sort((a, b) => {
+      if (sort === 'price') return a.min - b.min;
+      if (sort === 'distance') return a.dist - b.dist;
+      return b.rating - a.rating;
+    });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const accent = this.props.accent || '#e9c176';
+    const compact = (this.props.density || 'Comfortable') === 'Compact';
+
+    const titles = {
+      1: 'Define your drone service requirements',
+      2: 'Tell us about the property',
+      3: 'How should operators reach you?',
+      4: 'Confirm and find your matches',
+    };
+
+    // service cards
+    const services = this.services.map(o => {
+      const sel = o.name === s.service;
+      return {
+        ...o,
+        onSelect: () => this.selectService(o.name),
+        cardStyle: `padding:24px;cursor:pointer;background:${sel ? '#ffffff' : '#f4f2ff'};box-shadow:${sel ? '0 0 0 2px ' + NAVY : '0 1px 2px rgba(5,17,37,0.06)'};transition:all .2s;height:100%;`,
+        iconStyle: `font-size:28px;color:${sel ? NAVY : '#5b5d74'};`,
+        dotStyle: `width:16px;height:16px;border-radius:50%;border:1px solid ${sel ? NAVY : '#c5c6cd'};background:${sel ? NAVY : 'transparent'};`,
+      };
+    });
+
+    const chip = (active) => `padding:10px 16px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:62px;cursor:pointer;font-family:'Manrope',sans-serif;border:1px solid ${active ? NAVY : 'rgba(117,119,125,0.25)'};background:${active ? NAVY : 'transparent'};color:${active ? '#fff' : '#45474d'};transition:all .15s;`;
+    const sizeOpts = this.sizes.map(z => ({ ...z, onSelect: () => this.set('size', z.k), style: chip(z.k === s.size) }));
+
+    const pill = (active) => `padding:11px 18px;cursor:pointer;font-family:'Manrope',sans-serif;font-size:13px;font-weight:600;border:1px solid ${active ? NAVY : 'rgba(117,119,125,0.25)'};background:${active ? NAVY : 'transparent'};color:${active ? '#fff' : '#45474d'};transition:all .15s;`;
+    const timelineOpts = this.timelines.map(t => ({ label: t, onSelect: () => this.set('timeline', t), style: pill(t === s.timeline) }));
+
+    // review rows
+    const reviewRows = [
+      { label: 'Service', value: s.service, onEdit: () => this.goStep(1) },
+      { label: 'Postcode', value: s.postcode || '—', onEdit: () => this.goStep(2) },
+      { label: 'Property type', value: s.propertyType, onEdit: () => this.goStep(2) },
+      { label: 'Site size', value: (this.sizes.find(z => z.k === s.size) || {}).k + ' · ' + (this.sizes.find(z => z.k === s.size) || {}).d, onEdit: () => this.goStep(2) },
+      { label: 'Contact', value: (s.name || '—') + (s.email ? ' · ' + s.email : ''), onEdit: () => this.goStep(3) },
+      { label: 'Timeline', value: s.timeline, onEdit: () => this.goStep(3) },
+    ];
+
+    const liveSummary = [
+      { label: 'Service', value: s.service },
+      { label: 'Location', value: s.postcode || 'Add postcode' },
+      { label: 'Timeline', value: s.timeline },
+    ];
+
+    // quotes
+    const list = this.filtered();
+    const filledStar = `font-variation-settings:'FILL' 1;color:${accent};font-size:18px;line-height:1;`;
+    const emptyStar = `font-variation-settings:'FILL' 0;color:#c5c6cd;font-size:18px;line-height:1;`;
+    const operators = list.map(o => {
+      const f = Math.round(o.rating);
+      return {
+        ...o,
+        onContact: () => this.openContact(o),
+        priceLabel: `£${o.min} – £${o.max}`,
+        ratingLabel: o.rating.toFixed(1),
+        distance: `${o.dist} miles away`,
+        verifiedLabel: o.verified ? 'CAA Verified' : 'Listed Operator',
+        badgeStyle: o.verified
+          ? `background:${accent};color:#261900;padding:6px 14px;font-family:'Newsreader',serif;font-style:italic;font-weight:700;font-size:14px;`
+          : `background:#1b263b;color:#fff;padding:6px 14px;font-family:'Newsreader',serif;font-style:italic;font-weight:700;font-size:14px;`,
+        starArray: [0, 1, 2, 3, 4].map(i => ({ style: i < f ? filledStar : emptyStar })),
+      };
+    });
+
+    const ratingChip = (active) => `flex:1;padding:9px 0;text-align:center;cursor:pointer;font-family:'Manrope',sans-serif;font-size:13px;font-weight:600;border:1px solid ${active ? NAVY : 'rgba(117,119,125,0.25)'};background:${active ? NAVY : 'transparent'};color:${active ? '#fff' : '#45474d'};transition:all .15s;`;
+    const ratingOpts = [
+      { label: 'Any', v: 0 }, { label: '4.0+', v: 4.0 }, { label: '4.5+', v: 4.5 },
+    ].map(r => ({ label: r.label, onSelect: () => this.set('minRating', r.v), style: ratingChip(s.minRating === r.v) }));
+
+    const sfRow = (active) => `display:flex;justify-content:space-between;align-items:center;padding:9px 12px;cursor:pointer;font-family:'Manrope',sans-serif;font-size:14px;text-align:left;border:none;background:${active ? '#f4f2ff' : 'transparent'};color:${active ? '#051125' : '#5b5d74'};font-weight:${active ? '600' : '500'};transition:all .15s;`;
+    const serviceFilterOpts = ['All', ...this.services.map(x => x.name)].map(n => ({
+      label: n === 'All' ? 'All services' : n,
+      active: s.serviceFilter === n,
+      onSelect: () => this.set('serviceFilter', n),
+      style: sfRow(s.serviceFilter === n),
+    }));
+
+    const isStep4 = s.step === 4;
+    const backDisabledLook = s.step === 1;
+
+    return {
+      isIntake: s.screen === 'intake',
+      isMatching: s.screen === 'matching',
+      isQuotes: s.screen === 'quotes',
+      isStep1: s.step === 1, isStep2: s.step === 2, isStep3: s.step === 3, isStep4,
+      notStep4: !isStep4,
+      stepLabel: 'Step 0' + s.step + ' of 04',
+      headlineTitle: titles[s.step],
+      progressSegs: [1, 2, 3, 4].map(i => ({ color: i <= s.step ? NAVY : '#e0e0fc' })),
+
+      services, sizeOpts, timelineOpts, reviewRows, liveSummary,
+      service: s.service, postcode: s.postcode, propertyType: s.propertyType,
+      size: s.size, access: s.access,
+      name: s.name, company: s.company, phone: s.phone, email: s.email,
+      error: s.error,
+
+      onPostcode: (e) => this.set('postcode', e.target.value),
+      onPropertyType: (e) => this.set('propertyType', e.target.value),
+      onAccess: (e) => this.set('access', e.target.value),
+      onName: (e) => this.set('name', e.target.value),
+      onCompany: (e) => this.set('company', e.target.value),
+      onPhone: (e) => this.set('phone', e.target.value),
+      onEmail: (e) => this.set('email', e.target.value),
+
+      onNext: this.next, onSubmit: this.submit,
+      onBack: backDisabledLook ? (() => {}) : this.prev,
+      backLabel: backDisabledLook ? 'Back to services' : 'Back',
+      backBtnStyle: `display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#5b5d74;background:none;border:none;cursor:pointer;font-family:'Manrope',sans-serif;${backDisabledLook ? 'opacity:0.45;' : ''}`,
+
+      // quotes
+      operators, matchedCount: operators.length,
+      hasResults: operators.length > 0, noResults: operators.length === 0,
+      radius: s.radius, sort: s.sort,
+      ratingOpts, serviceFilterOpts,
+      resultsGap: compact ? '24px' : '40px',
+      onRadius: (e) => this.set('radius', +e.target.value),
+      onSort: (e) => this.set('sort', e.target.value),
+      onRefine: () => this.setState({ screen: 'intake', step: 1 }),
+
+      // modal
+      contactOpen: s.contactOpen, contactName: s.contactName, contactDetail: s.contactDetail,
+      onCloseContact: this.closeContact,
+      onCloseBackdrop: (e) => { if (e.target === e.currentTarget) this.closeContact(); },
+    };
+  }
+}
+</script>
+</body>
+</html>
